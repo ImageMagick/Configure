@@ -117,9 +117,9 @@ void MagickBaseConfig::write(const Options &options)
     configOut << "  Define to only use the built-in (in-memory) settings." << endl;
     configOut << "*/" << endl;
     if (options.zeroConfigurationSupport)
-      configOut << "#define MAGICKCORE_ZERO_CONFIGURATION_SUPPORT 1" << endl;
+      configOut << "#define MAGICKCORE_ZERO_CONFIGURATION_SUPPORT" << endl;
     else
-      configOut << "#define MAGICKCORE_ZERO_CONFIGURATION_SUPPORT 0" << endl;
+      configOut << "#undef MAGICKCORE_ZERO_CONFIGURATION_SUPPORT" << endl;
     configOut << endl;
 
     for (const auto& entry : filesystem::directory_iterator(options.configArtifactsDirectory()))
